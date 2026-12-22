@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroNexusPort (ANP) — Token ERC-20 de Logística Agroexportadora</title>
+  <meta name="description"
+    content="Conoce ANP, el token ERC-20 de AgroNexusPort construido en Solidity ^0.9.0 con suministro inicial de 1,000,000 ANP para impulsar la trazabilidad agroexportadora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #041d0f;
+      --bg-surface: #072b16;
+      --bg-card: rgba(10, 52, 27, 0.58);
+      --border: rgba(74, 222, 128, 0.16);
+      --border-strong: rgba(74, 222, 128, 0.34);
+      --green-400: #4ade80;
+      --green-500: #22c55e;
+      --green-700: #15803d;
+      --green-800: #166534;
+      --text: #f8fafc;
+      --text-muted: #b7d0c0;
+      --text-dim: #7ca38b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #0b4a24 0%, var(--bg-deep) 46%),
+        radial-gradient(circle at 88% 20%, rgba(34, 197, 94, 0.18) 0%, transparent 42%),
+        var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #041d0f;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--green-700);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--green-800);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    #header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: all 0.25s ease;
+      background: rgba(4, 29, 15, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+    }
+
+    #header.scrolled {
+      background: rgba(5, 46, 22, 0.92);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #032210;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--green-400);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--green-400);
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #032210;
+      box-shadow: 0 10px 26px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(74, 222, 128, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 78px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid var(--border-strong);
+      color: var(--green-400);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-400);
+      box-shadow: 0 0 10px var(--green-400);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #86efac, #22c55e, #4ade80);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .spec-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    /* Token Card */
+    .token-card {
+      background: linear-gradient(160deg, rgba(12, 62, 33, 0.86), rgba(4, 29, 15, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .token-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .pixel-art-frame {
+      margin-bottom: 18px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #041d0f;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .pixel-art-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .token-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .token-coin {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4ade80, #15803d);
+      display: grid;
+      place-items: center;
+      color: #032210;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 0 28px rgba(74, 222, 128, 0.35);
+    }
+
+    .token-identity h3 {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .token-identity span {
+      color: var(--green-400);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-tag {
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14);
+      color: var(--green-400);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    .supply-box {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .supply-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .supply-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .supply-value small {
+      color: var(--green-400);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .kv-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.9rem;
+    }
+
+    .kv-row span:first-child {
+      color: var(--text-dim);
+    }
+
+    .kv-row span:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      color: var(--green-400);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      color: var(--green-400);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Utility Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--border-strong);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tokenomics */
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+    }
+
+    .donut-wrap {
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .donut-center strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .donut-center span {
+      font-size: 0.8rem;
+      color: var(--green-400);
+      font-weight: 600;
+    }
+
+    .alloc-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .alloc-item {
+      display: grid;
+      gap: 6px;
+    }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.93rem;
+    }
+
+    .alloc-top strong {
+      color: var(--text);
+    }
+
+    .alloc-top span {
+      color: var(--text-muted);
+    }
+
+    .alloc-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .alloc-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .disclaimer-note {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      border-left: 2px solid var(--green-500);
+      padding-left: 12px;
+    }
+
+    /* NFT Section */
+    .nft-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(160deg, rgba(12, 62, 33, 0.72), rgba(4, 29, 15, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 32px;
+    }
+
+    .nft-grid .pixel-art-frame {
+      margin-bottom: 0;
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0 24px;
+    }
+
+    .trait-card {
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .trait-card span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--green-400);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .trait-card strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .nft-steps {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 22px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .nft-steps li {
+      padding-left: 14px;
+      border-left: 2px solid var(--green-500);
+    }
+
+    /* Contract code */
+    .code-box {
+      background: #02140a;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(10, 52, 27, 0.55);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .code-header code {
+      color: var(--green-400);
+      font-weight: 600;
+    }
+
+    pre {
+      padding: 24px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #d7f5e1;
+    }
+
+    .copy-feedback {
+      color: var(--green-400);
+      font-size: 0.82rem;
+      margin-left: 8px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .copy-feedback.show {
+      opacity: 1;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(21, 128, 61, 0.42), rgba(5, 46, 22, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 52px 36px;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-banner p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--green-400);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .tokenomics-grid,
+      .nft-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tokenomics-grid {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="container">
+      <nav>
+        <a href="#inicio" class="brand">
+          <span class="brand-mark">AN</span>
+          <span>AgroNexusPort</span>
+          <span class="brand-badge">ANP</span>
+        </a>
+        <div class="nav-links">
+          <a href="#resumen" class="nav-link">Resumen</a>
+          <a href="#utilidad" class="nav-link">Utilidad</a>
+          <a href="#tokenomics" class="nav-link">Distribución</a>
+          <a href="#nft" class="nav-link">NFT</a>
+          <a href="#contrato" class="nav-link">Contrato</a>
+        </div>
+        <a href="#contrato" class="btn btn-primary btn-sm">Ver contrato ERC-20</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="fade-in">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Estándar ERC-20 · Solidity ^0.9.0
+          </div>
+          <h1>
+            Del fundo al puerto,<br>
+            <span class="gradient-text">ahora tokenizado.</span>
+          </h1>
+          <p>
+            <strong>AgroNexusPort (ANP)</strong> es el token digital diseñado para acompañar la cadena logística
+            agroexportadora: desde la trazabilidad de fundos y certificaciones hasta embarques internacionales y
+            operaciones SaaS dentro del ecosistema.
+          </p>
+          <div class="hero-actions">
+            <a href="#contrato" class="btn btn-primary">Explorar contrato ANP</a>
+            <a href="https://www.agronexusport.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Visitar AgroNexusPort
+            </a>
+          </div>
+          <div class="spec-strip">
+            <span class="spec-pill">Símbolo: <strong>ANP</strong></span>
+            <span class="spec-pill">Suministro inicial: <strong>1,000,000</strong></span>
+            <span class="spec-pill">Decimales: <strong>18</strong></span>
+          </div>
+        </div>
+
+        <aside class="token-card fade-in" aria-label="Resumen técnico del token ANP">
+          <div class="token-card-header">
+            <div class="token-identity">
+              <div class="token-coin">ANP</div>
+              <div>
+                <h3>AgroNexusPort</h3>
+                <span>Token ERC-20</span>
+              </div>
+            </div>
+            <span class="status-tag">En desarrollo</span>
+          </div>
+
+          <div class="pixel-art-frame">
+            <img src="anp-pixel-art.jpg" alt="Pixel art de AgroNexusPort (ANP) conectando fundos agrícolas con puerto de exportación">
+          </div>
+
+          <div class="supply-box">
+            <div class="supply-label">Suministro inicial</div>
+            <div class="supply-value">1,000,000 <small>ANP</small></div>
+          </div>
+
+          <div class="kv-list">
+            <div class="kv-row">
+              <span>Contrato</span>
+              <span>AgroNexusPortToken</span>
+            </div>
+            <div class="kv-row">
+              <span>Compilador</span>
+              <span>Solidity ^0.9.0</span>
+            </div>
+            <div class="kv-row">
+              <span>Archivo fuente</span>
+              <span>erc20.sol</span>
+            </div>
+            <div class="kv-row">
+              <span>Asignación inicial</span>
+              <span>Wallet deployer (100%)</span>
+            </div>
+            <div class="kv-row">
+              <span>Licencia</span>
+              <span>MIT</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="resumen" style="padding-top: 20px;">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <strong>1M</strong>
+          <span>Suministro inicial ANP</span>
+        </div>
+        <div class="stat-card">
+          <strong>ERC-20</strong>
+          <span>Estándar compatible EVM</span>
+        </div>
+        <div class="stat-card">
+          <strong>v0.9.0</strong>
+          <span>Solidity de última generación</span>
+        </div>
+        <div class="stat-card">
+          <strong>18</strong>
+          <span>Decimales de precisión</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Utility -->
+    <section id="utilidad">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Utilidad propuesta</div>
+          <h2>Diseñado para el comercio agroexportador real</h2>
+          <p>
+            Basado en los módulos operativos de AgroNexusPort para conectar fundos productores, operadores y clientes
+            internacionales bajo un estándar transparente.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🌾</div>
+            <h3>Trazabilidad de origen</h3>
+            <p>
+              Facilita incentivos y registros vinculados a fundos productores, campañas de acopio y control de
+              certificaciones como SENASA, Global G.A.P., SMETA y CIO.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🚢</div>
+            <h3>Embarques marítimos y aéreos</h3>
+            <p>
+              Conecta la operación de bookings, navieras, aerolíneas y documentación crítica (Bill of Lading y
+              fitosanitarios) con liquidaciones digitales rápidas.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💳</div>
+            <h3>Ecosistema SaaS Lite / Pro</h3>
+            <p>
+              Preparado para futuras integraciones de beneficios, descuentos operativos o programas de fidelización
+              dentro de los planes de la plataforma.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Estándar seguro y simple</h3>
+            <p>
+              Implementación ERC-20 limpia sin dependencias externas, validaciones de dirección cero, saldo y
+              <em>allowance</em> suficiente, lista para auditar y extender.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Tokenomics</div>
+          <h2>Distribución de referencia (1,000,000 ANP)</h2>
+          <p>
+            Ejemplo de asignación estratégica post-despliegue para la comunidad, operación y crecimiento de
+            AgroNexusPort.
+          </p>
+        </div>
+
+        <div class="tokenomics-grid">
+          <div class="donut-wrap">
+            <svg width="240" height="240" viewBox="0 0 240 240" aria-label="Gráfico de distribución de ANP">
+              <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="26" />
+              <!-- 40% Ecosistema = 221.17 / 552.92 -->
+              <circle cx="120" cy="120" r="88" fill="none" stroke="#4ade80" stroke-width="26"
+                stroke-dasharray="221.2 552.9" stroke-dashoffset="0" transform="rotate(-90 120 120)" />
+              <!-- 25% Tesorería = 138.23 -->
+              <circle cx="120" cy="120" r="88" fill="none" stroke="#22c55e" stroke-width="26"
+                stroke-dasharray="138.2 552.9" stroke-dashoffset="-221.2" transform="rotate(-90 120 120)" />
+              <!-- 20% Productores y aliados = 110.58 -->
+              <circle cx="120" cy="120" r="88" fill="none" stroke="#15803d" stroke-width="26"
+                stroke-dasharray="110.6 552.9" stroke-dashoffset="-359.4" transform="rotate(-90 120 120)" />
+              <!-- 15% Equipo y desarrollo = 82.94 -->
+              <circle cx="120" cy="120" r="88" fill="none" stroke="#0d5428" stroke-width="26"
+                stroke-dasharray="82.9 552.9" stroke-dashoffset="-470" transform="rotate(-90 120 120)" />
+            </svg>
+            <div class="donut-center">
+              <strong>1,000,000</strong>
+              <span>ANP TOTAL</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="alloc-list">
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <strong>Ecosistema e incentivos</strong>
+                  <span>40% · 400,000 ANP</span>
+                </div>
+                <div class="alloc-bar">
+                  <div class="alloc-fill" style="width: 40%; background: #4ade80;"></div>
+                </div>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <strong>Tesorería y liquidez</strong>
+                  <span>25% · 250,000 ANP</span>
+                </div>
+                <div class="alloc-bar">
+                  <div class="alloc-fill" style="width: 25%; background: #22c55e;"></div>
+                </div>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <strong>Productores y aliados logísticos</strong>
+                  <span>20% · 200,000 ANP</span>
+                </div>
+                <div class="alloc-bar">
+                  <div class="alloc-fill" style="width: 20%; background: #15803d;"></div>
+                </div>
+              </div>
+
+              <div class="alloc-item">
+                <div class="alloc-top">
+                  <strong>Equipo y desarrollo técnico</strong>
+                  <span>15% · 150,000 ANP</span>
+                </div>
+                <div class="alloc-bar">
+                  <div class="alloc-fill" style="width: 15%; background: #0d5428;"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="disclaimer-note">
+              Nota: en la implementación actual de <code>erc20.sol</code>, el suministro inicial completo de
+              <strong>1,000,000 ANP</strong> se emite a la dirección que despliega el contrato. La distribución mostrada
+              es ilustrativa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NFT Genesis -->
+    <section id="nft">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Colección ERC-721</div>
+          <h2>AgroNexusPort Genesis #1 (ANPNFT)</h2>
+          <p>
+            Edición conmemorativa en pixel art 16-bit preparada para minteo gratuito en la testnet Sepolia.
+          </p>
+        </div>
+
+        <div class="nft-grid">
+          <div class="pixel-art-frame">
+            <img src="anp-pixel-art.jpg" alt="NFT AgroNexusPort Genesis #1 en pixel art 16-bit">
+          </div>
+
+          <div>
+            <span class="status-tag">ERC-721 · Solidity ^0.9.0</span>
+            <h3 style="font-size: 1.6rem; margin: 14px 0 10px;">Emblema oficial Genesis</h3>
+            <p style="color: var(--text-muted); font-size: 0.96rem;">
+              Pieza única vinculada a <code>anp_nft.sol</code> y <code>metadata.json</code>, lista para subir a IPFS
+              y mintearse sin costo real en una red de pruebas.
+            </p>
+
+            <div class="trait-grid">
+              <div class="trait-card">
+                <span>Proyecto</span>
+                <strong>AgroNexusPort</strong>
+              </div>
+              <div class="trait-card">
+                <span>Estilo</span>
+                <strong>Pixel Art 16-bit</strong>
+              </div>
+              <div class="trait-card">
+                <span>Estándar</span>
+                <strong>ERC-721 (ANPNFT)</strong>
+              </div>
+              <div class="trait-card">
+                <span>Edición</span>
+                <strong>Genesis #1</strong>
+              </div>
+            </div>
+
+            <ul class="nft-steps">
+              <li><strong>1. IPFS:</strong> Sube <code>anp-pixel-art.jpg</code> y <code>metadata.json</code> en Pinata (gratis).</li>
+              <li><strong>2. Sepolia:</strong> Despliega <code>anp_nft.sol</code> desde Remix IDE con MetaMask.</li>
+              <li><strong>3. Mint:</strong> Llama a <code>mint(tu_direccion, "ipfs://&lt;CID&gt;")</code>.</li>
+            </ul>
+
+            <div class="hero-actions" style="margin-bottom: 0;">
+              <a href="anp_nft.sol" class="btn btn-primary btn-sm">Abrir anp_nft.sol</a>
+              <a href="metadata.json" class="btn btn-secondary btn-sm">Ver metadata.json</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Contract -->
+    <section id="contrato">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Contrato inteligente</div>
+          <h2>Implementado en Solidity ^0.9.0</h2>
+          <p>
+            El contrato <code>AgroNexusPortToken</code> hereda de <code>ERC20Token</code> e implementa la interfaz
+            estándar <code>IERC20</code> completa.
+          </p>
+        </div>
+
+        <div class="code-box">
+          <div class="code-header">
+            <span>Archivo: <code>erc20.sol</code> · Rama: <code>feature/erc20</code></span>
+            <div>
+              <button class="btn btn-secondary btn-sm" id="copyBtn" type="button">Copiar snippet</button>
+              <span class="copy-feedback" id="copyFeedback">¡Copiado!</span>
+            </div>
+          </div>
+          <pre><code id="contractSnippet">// SPDX-License-Identifier: MIT
+pragma solidity ^0.9.0;
+
+contract AgroNexusPortToken is ERC20Token {
+    constructor() ERC20Token("AgroNexusPort", "ANP", 1_000_000) {}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Impulsa la próxima etapa de AgroNexusPort</h2>
+          <p>
+            El contrato base está listo localmente en tu rama <code>feature/erc20</code>. El siguiente paso es
+            compilarlo, añadir pruebas automatizadas y definir si incluirá funciones como <code>mint</code> o
+            <code>burn</code>.
+          </p>
+          <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+            <a href="erc20.sol" class="btn btn-primary">Abrir erc20.sol</a>
+            <a href="https://www.agronexusport.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Ir a agronexusport.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 AgroNexusPort · Token conceptual ERC-20 (ANP) en desarrollo local.</span>
+      <span>Plataforma: <a href="https://www.agronexusport.com" target="_blank" rel="noopener noreferrer">agronexusport.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 24);
+    });
+
+    const copyBtn = document.getElementById('copyBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const snippet = document.getElementById('contractSnippet').textContent;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(snippet);
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 2000);
+      } catch (err) {
+        copyBtn.textContent = 'No se pudo copiar';
+      }
+    });
+  </script>
+</body>
+
+</html>

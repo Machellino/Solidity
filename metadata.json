@@ -1,0 +1,24 @@
+{
+  "name": "AgroNexusPort Genesis #1",
+  "description": "Emblema oficial en pixel art 16-bit de AgroNexusPort (ANP): del fundo al puerto, conectando agricultura de origen y logística de exportación.",
+  "image": "ipfs://REEMPLAZAR_CON_CID_DE_IMAGEN/anp-pixel-art.jpg",
+  "external_url": "https://www.agronexusport.com",
+  "attributes": [
+    {
+      "trait_type": "Proyecto",
+      "value": "AgroNexusPort"
+    },
+    {
+      "trait_type": "Estilo",
+      "value": "Pixel Art 16-bit"
+    },
+    {
+      "trait_type": "Estándar",
+      "value": "ERC-721"
+    },
+    {
+      "trait_type": "Edición",
+      "value": "Genesis"
+    }
+  ]
+}
